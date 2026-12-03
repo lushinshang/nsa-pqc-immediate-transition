@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>NSA 後量子密碼三份官方文件（非官方繁中譯文）</title>
+<meta name="description" content="NSA 後量子密碼三份官方文件的非官方繁體中文譯本（AI 模型翻譯與審校）。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="NSA 後量子密碼三份官方文件（非官方繁中譯文）">
+<meta property="og:description" content="NSA 後量子密碼三份官方文件的非官方繁體中文譯本（AI 模型翻譯與審校）。">
+<meta property="og:image" content="https://lushinshang.github.io/nsa-pqc-immediate-transition/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NSA 後量子密碼三份官方文件（非官方繁中譯文）">
+<meta name="twitter:description" content="NSA 後量子密碼三份官方文件的非官方繁體中文譯本（AI 模型翻譯與審校）。">
+<meta name="twitter:image" content="https://lushinshang.github.io/nsa-pqc-immediate-transition/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/nsa-pqc-immediate-transition/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: security-spec */
+:root{--bg:#f5f7f9;--surface:#ffffff;--ink:#11161d;--muted:#4b5563;--line:#d4dce4;--accent:#007d6c;--accent-ink:#006154;--note:#ebf4f2;--code:#e6edf2;--link:#00578a;--card:#f0f6f5;--card-line:#a7d4cc;--shadow:0 1px 2px rgba(17,22,29,.05),0 12px 32px rgba(17,22,29,.075);--th-signal:#007d6c;--th-on-accent:#ffffff;--th-font-body:"PingFang TC","Hiragino Sans CNS","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--th-font-display:"PingFang TC","Hiragino Sans CNS","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--th-font-mono:"SF Mono",ui-monospace,"Cascadia Code","JetBrains Mono",Menlo,Monaco,Consolas,monospace;--th-radius:6px;--th-radius-card:6px;--th-radius-note:4px;--th-radius-code:3px;--th-h2-bar-w:2px;--th-h1-size:clamp(1.72rem,1.15rem + 2.35vw,2.95rem);--th-h1-weight:800;--th-h1-spacing:-0.02em;--th-h1-line:1.24;}
+@media (prefers-color-scheme: dark){:root{--bg:#101318;--surface:#171b23;--ink:#e7edf4;--muted:#98a4b5;--line:#27303d;--accent:#14e8cb;--accent-ink:#3bf7dd;--note:#132125;--code:#1f2733;--link:#6ec6ff;--card:#142225;--card-line:#245753;--shadow:0 2px 6px rgba(0,0,0,.38),0 18px 44px rgba(0,0,0,.5);--th-signal:#14e8cb;--th-on-accent:#101318;}}
+.skip{color:var(--th-on-accent)}
+body{font-family:var(--th-font-body)}
+h1,h2,h3{font-family:var(--th-font-display)}
+code,.mermaid-scroll pre{font-family:var(--th-font-mono)}
+h2{margin-left:0;padding-left:0;border-left:0;border-top:2px solid var(--th-signal,var(--accent));padding-top:10px}
+@media (min-width:761px){section.summary-card h2{border-top:0;padding-top:0}}
+header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+header.hero h1,header.hero p.lede{margin-left:0}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+figure img,.mermaid-scroll,.table-scroll,.lane{border-radius:var(--th-radius)}
+section.summary-card{border-radius:var(--th-radius-card)}
+aside.note{border-radius:var(--th-radius-note)}
+code{border-radius:var(--th-radius-code)}
+</style>
+<style data-polish>
+article p, article li, article a, article td { overflow-wrap: anywhere; }
+h1 { word-break: normal !important; line-break: strict; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="聯合聲明（ONCD／NSA／CISA，2026-12-02）">聯合聲明</a></li><li><a href="#sec-2" title="NSA 新聞稿（2026-12-02）">NSA 新聞稿</a></li><li><a href="#sec-3" title="NSA 網路安全建議：推動邁向後量子的立即行動（PP-26-4956）">NSA 網路安全建議：推動邁向後量子的立即行動</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>NSA 後量子密碼三份官方文件（非官方繁中譯文）</h1>
+<p class="lede">ONCD／NSA／CISA 聯合聲明、NSA 新聞稿與 NSA 網路安全建議 PP-26-4956 全文譯文</p>
+<p class="byline">譯本整理：2026-12-03</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁為非官方翻譯，由 AI 模型翻譯與審校，未經人工校稿。譯文如與原文有出入，一律以英文原文為準。回到<a href="index.html">深度導讀</a>。</p></aside>
+<h2 id="sec-1">聯合聲明（ONCD／NSA／CISA，2026-12-02）</h2>
+<p>官方原文：<a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" target="_blank" rel="noopener noreferrer">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities（PDF）</a></p>
+<p>國家網路總監辦公室（Office of the National Cyber Director）、國家安全局（National Security Agency）、網路安全暨基礎設施安全局（Cybersecurity and Infrastructure Security Agency）</p>
+<p>即時發布｜2026 年 12 月 2 日</p>
+<h3>關於密碼學與網路安全能力近期進展的聯合聲明：跨產業協調對保護我們的數位基礎設施與美國人民的重要性</h3>
+<p>美國長期在先進技術的開發與部署上領先全球，為美國人民創造了非凡的繁榮與機會。超級智慧（SI）近期的進展，正帶來自工業革命以來最重大、也最迅速的技術變革。</p>
+<p>川普政府致力於讓美國在包括 SI 在內的新興技術上持續領先。美國的領導地位不僅是我們持續繁榮與機會所不可或缺，對我們數位基礎設施的安全也同樣不可或缺。</p>
+<h3>SI 前沿模型的密碼學能力</h3>
+<p>由美國公司開發的最新一代 SI 模型（即所謂的「前沿」模型）已展現出能力，可以解決數學領域中一些最複雜、先前未解的問題。這些解題能力，對保護我們通訊系統與其他數位基礎設施的數位安全系統（通常稱為「密碼學」系統）有實際的影響。</p>
+<h3>政府與產業在新興技術與網路安全上的合作</h3>
+<p>美國政府與我們領先的科技公司，長期以來一直在研究、預備並因應新興技術對網路安全的影響，包括對我們密碼系統構成風險的技術。因此，美國是網路安全領域的全球領導者。數十年來，美國企業與政府機關成功對抗了企圖危害美國人民的網路犯罪者與國家級行為者。近期，美國 SI 公司揭露了一些發現，影響目前使用中部分密碼技術的安全性。我們與這些科技公司諮商後，目前的評估是：近期的 SI 進展並未對該等密碼技術構成立即且廣泛的威脅。然而，隨著 SI 快速演進、各方正在開發的能力極為強大，產業與政府有責任攜手合作，以美國人民的利益為優先，盡速升級我們的數位基礎設施與網路安全能力。</p>
+<h3>產業與政府在網路安全上加強協調與承諾</h3>
+<p>今年 6 月，川普總統簽署第 14412 號行政命令（〈Securing the Nation Against Advanced Cryptographic Attacks〉，保護國家免受進階密碼攻擊），以加速國家轉型至後量子密碼學就緒的態勢。隨著 SI 能力不斷進步，本屆政府進一步加快這項工作，透過協調一致、全政府與全產業的做法來強化密碼保護。</p>
+<p>這些工作的核心，是本屆政府正與美國領先的 SI 公司，以及提供我們關鍵基礎設施的企業，建立前所未有的夥伴關係與合作。本屆政府正把 SI 開發者、雲端服務供應商、半導體設計與製造商（SI 生態系的關鍵組成），以及我們的關鍵基礎設施業者聚集起來，確保我們的數位生態系獲得強化與現代化，以因應 SI 能力無可避免的廣泛使用，包括被網路犯罪者與我們的對手使用。</p>
+<p>我們在科技、通訊、金融服務、能源、醫療保健及其他關鍵領域的領先企業，是國家極大的驕傲與力量來源。他們有責任為客戶與美國人民提供安全、有保障且具韌性的服務與解決方案。本屆政府正大幅增加與這些企業的接觸，個別與整體地支援他們履行對美國人民的義務。這些工作包括確保美國的關鍵基礎設施業者具備必要的資訊與能力，在這個不斷變化的環境中升級並保護其系統。</p>
+<p>我們期待與國會、產業、州與地方政府以及美國人民持續合作，確保美國在技術、繁榮、機會與安全上保持領先。</p>
+<hr>
+<h2 id="sec-2">NSA 新聞稿（2026-12-02）</h2>
+<p>官方原文：<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</a></p>
+<p>美國國家安全局／中央安全局（National Security Agency / Central Security Service）｜新聞稿｜2026 年 12 月 2 日</p>
+<h3>NSA 建議立即轉移至後量子密碼學，以保護國家安全系統</h3>
+<p>馬里蘭州米德堡（FORT MEADE, Md.）— NSA 建議國家安全系統（National Security Systems，NSS）的擁有者、營運者與供應商，立即加速轉移至後量子密碼學（post-quantum cryptography，PQC）。延遲現代化會使敏感資訊暴露、成本增加，並干擾關鍵任務系統。</p>
+<p>前沿 SI 公司已與美國政府接洽，以負責任的方式揭露近期的發現，這些發現影響目前使用中部分密碼系統的安全性。此一威脅連同既有對量子運算的疑慮，對保護敏感資訊的密碼系統構成重大威脅。NSS、關鍵基礎設施，以及現代技術幾乎所有其他層面，都仰賴密碼學來達成安全通訊與可信賴的系統。對手已經在蒐集加密資訊，等相關能力可用時再加以解密。</p>
+<p>韌體簽章與硬體信任根帶來額外的挑戰，因為它們的密碼演算法在裝置整個運作壽命期間可能難以更新。若未在採購時就導入抗量子防護，可能造成長期存在的弱點，並需要昂貴的硬體更換。</p>
+<p>組織必須在過時系統遭到利用之前，優先推動轉移至 PQC。</p>
+<h3>組織現在應該做什麼？</h3>
+<p>NSS 擁有者與營運者必須優先實作 Commercial National Security Algorithm Suite 2.0（CNSA 2.0）、找出易受量子攻擊的密碼相依項目，並建立現代化計畫。</p>
+<p>NSA 剛發布一份網路安全建議〈Immediate Actions to Push Toward Post-Quantum〉（推動邁向後量子的立即行動），列出組織可以立即實施的必要步驟。</p>
+<p>此外，組織應持續推動現代化，並優先採取以下行動：</p>
+<ul><li>盤點密碼相依項目，包括公開金鑰演算法、數位簽章與韌體驗證機制。</li><li>優先處理抗量子的韌體簽章與硬體信任根，這兩者在採購後可能難以、甚至無法更新。</li><li>在採購中明訂 CNSA 2.0 需求，並優先選用經適當驗證的產品。</li><li>為已部署的設備制定轉移計畫，必要時包括更換硬體。</li><li>確保系統支援密碼敏捷性（cryptographic agility），包括足夠的運算能力、記憶體與容量，以因應未來的演算法更新。</li><li>依適用規定追蹤並通報易受量子攻擊的系統。</li></ul>
+<h3>後續步驟</h3>
+<p>確認供應商的 PQC 就緒程度，並立即實施緩解措施。</p>
+<ol class="takeaways"><li>盤點你的密碼相依項目。</li><li>評估風險。</li><li>分級處理並實施。</li></ol>
+<h3>NSA 媒體關係</h3>
+<p>MediaRelations@nsa.gov，電話 443-634-0721</p>
+<h3>關於美國國家安全局</h3>
+<p>美國國家安全局在密碼學領域引領美國政府，業務涵蓋外國訊號情報（SIGINT）洞察與網路安全產品及服務，並在競爭、危機與衝突中為國家提供決策優勢。</p>
+<hr>
+<h2 id="sec-3">NSA 網路安全建議：推動邁向後量子的立即行動（PP-26-4956）</h2>
+<p>官方原文：<a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener noreferrer">Immediate Actions to Push Toward Post-Quantum（PDF）</a></p>
+<p>美國國家安全局｜網路安全建議（Cybersecurity Advisory）｜PP-26-4956｜2026 年 12 月，第 1.0 版</p>
+<h3>前言</h3>
+<p>各組織推動轉移至後量子密碼學（PQC，見註 1）的過程中，從規劃到完全轉移之間，有多個步驟可以在過渡期間提升安全性。以下行動依序排列，先強調觸及範圍最廣的快速成效：從取得可視性開始，接著更新 TLS 與信任／簽章相依項目，透過更新與升級啟用所需功能，再圍堵目前還無法修復的部分。</p>
+<p>這些行動需要納入組織有計畫、相互協調的工作，依第 14412 號行政命令（Executive Order 14412）加速 PQC 轉移。</p>
+<p>註 1：Commercial National Security Algorithm Suite 2.0（CNSA 2.0）是核准用於國家安全系統（NSS）的後量子密碼學（PQC）套件。本文提到 PQC 之處，CNSA 2.0 即為 NSS 專用的指引。[1]、[2]</p>
+<h3>1) 盤點目前在哪些地方使用密碼學</h3>
+<p>優先完成識別：哪些地方使用了需要替換或強化的演算法。這份盤點清冊讓後續每一項行動都有目標清單，也有助於先處理觸及範圍最廣的系統。[3]</p>
+<ul><li>列出使用密碼學的對外（面向網際網路）與內部系統，包括 TLS、IPsec、SSH、PKI／憑證、程式碼簽章、Wi-Fi 與身分認證資訊（credentials）。</li><li>記錄每個系統在金鑰建立、簽章與憑證上使用哪些演算法，特別檢查是否有未獲 CNSA 2.0 或 CNSA 1.0 核准的演算法（例如 DSA、用於 ECDH 或 ECDSA 但不是 P-384 或 P-521 的橢圓曲線、EdDSA、已棄用的 Diffie-Hellman 群組、基於配對的密碼學）。</li><li>標記含有需要長期保護之資料，且屬於關鍵任務、面向網際網路，或被其他系統廣泛依賴的系統。</li><li>產出一份簡單清單，列出產品（廠牌／型號／修補程式版本）、負責人，以及這些演算法在實際運作中的使用位置。</li><li>用這份盤點清冊，優先修復已標記的系統。</li></ul>
+<h3>2) 將 TLS 服務改用 TLS 1.3 並採用核准的密碼設定檔</h3>
+<p>對許多組織而言，傳輸層安全性（TLS）是環境中觸及範圍最廣的協定。更新 TLS 伺服器通常透過組態變更就能立即降低風險，不必等待大規模重新設計，也沒有太多廠商相依。</p>
+<ul><li>從盤點清冊中找出所有啟用 TLS 的伺服器與負載平衡器。</li><li>在可行的情況下，將它們升級並設定為使用 TLS 1.3（見註 2）。[4] 其中包括：在可用時啟用 PQC 設定，否則設定為最強的核准傳統（classical）選項，CNSA 1.0 核准的演算法見附錄；若需要混合式金鑰交換，依 IETF RFC 10024 規格設定 [5]；從密碼套件與金鑰交換偏好設定中移除所有較弱的橢圓曲線與已棄用的 DH 選項（例如 IKE 群組 22–24）；驗證調整後的伺服器組態並記錄這項變更。</li><li>無法使用 TLS 1.3 的地方，確保使用 TLS 1.2，並遵循 CNSA 1.0 套件指引。</li><li>記錄無法更新至 TLS 1.3 或 TLS 1.2 的伺服器，並納入緩解計畫。</li></ul>
+<p>註 2：請注意，TLS 1.3 選擇演算法的方式與 TLS 1.2 不同，特別是金鑰建立機制必須另外設定。</p>
+<h3>3) 建立 PQC 憑證授權單位與信任根</h3>
+<p>要使用 PQC，組織必須先備妥能處理這類密碼學的更新後基礎設施。未自行管理基礎設施的組織，應與相關供應商洽談更新後的憑證授權單位（CA）與信任根。更新基礎設施時，確認根憑證以 RSA 3K（見註 3）或 P-384 作為基礎長度。</p>
+<p>註 3：某些情況下，為支援舊系統可能必須使用 2K。</p>
+<h3>4) 替換或重新設定憑證、PKI 與程式碼簽章</h3>
+<p>憑證與簽章是許多系統共同的相依項目。更新它們能一次觸及身分識別、TLS、軟體發布與信任鏈。</p>
+<ul><li>檢視所有使用中的 X.509 憑證、憑證授權單位、信任鏈、ICAM 身分與其他認證資訊。</li><li>將依賴已棄用演算法的憑證，替換或重新簽發為使用核准演算法，並在新硬體允許時使用 PQC 演算法。</li><li>用新演算法重新簽署軟體、韌體與更新套件。安裝外部廠商提供的必要軟體、韌體與更新套件，確保系統能辨識未來以新憑證簽署的更新。</li><li>更新組態，移除對舊憑證鏈或信任錨的參照。</li><li>追蹤每張憑證或每個簽署流程由哪個團隊負責，讓續期與未來更新保持一致。</li><li>將任何無法更新的認證資訊納入緩解計畫。</li></ul>
+<h3>5) 更新與升級軟體及韌體以啟用 PQC</h3>
+<p>許多可立即進行的實作，仰賴廠商或產品更新中已提供的功能。套用這些更新，只需少量工程投入，就能啟用 TLS、IPsec、憑證與程式碼簽章方面的變更。</p>
+<ul><li>對每項產品，若有可用更新，就更新軟體或韌體以啟用 PQC。其中，沒有可用更新的產品，應聯繫廠商評估產品的 PQC 就緒程度，以協助緩解計畫中的採購與其他決策。[6]</li><li>優先更新廣泛部署的產品、面向網際網路的系統與共用基礎設施。</li><li>可行時，先在測試環境套用更新，再上正式環境。</li><li>升級後，將產品設定為只使用核准的密碼設定檔。不要保留非 PQC 的預設值。</li><li>將無法升級的產品記錄為風險，並呈報納入緩解計畫。</li></ul>
+<h3>6) 分級處理無法升級的系統，並針對殘留的弱密碼學加上即時偵測</h3>
+<p>有些系統無法立即修復。團隊仍可以隔離這些系統、監控即時流量中殘留的弱演算法，藉此取得進展。</p>
+<ul><li>在盤點清冊中找出目前仍無法適當設定或升級的其餘系統。</li><li>從使用量最高、影響最大的系統開始，建立簡單的緩解計畫，內容包括產品、受影響的演算法、任務關鍵程度，以及建議的後續做法（例如行動計畫與里程碑〔POA&amp;M〕、硬體汰換，或兩者並行）。其中，一種過渡解法可能是更新為使用 CNSA 1.0 演算法，詳見附錄。</li><li>在所有實際可行之處採取隔離措施，例如將系統網段區隔或限制流量路徑。</li><li>部署經過調校的即時流量偵測，以找出仍在使用的弱、舊式密碼學。</li><li>用偵測結果推動後續修復，並驗證變更是否達到預期效果。</li><li>用盤點清冊與緩解計畫，排定未來升級的優先順序。</li></ul>
+<h3>參考資料</h3>
+<ul><li>[1] Committee on National Security Systems. CNSS Policy 15: Use of Public Standards for Secure Information Sharing. March 2025. https://www.cnss.gov/CNSS/issuances/Policies.cfm</li><li>[2] NSA. CNSA 2.0 and Quantum Computing FAQ. October 2026. https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF</li><li>[3] Cybersecurity and Infrastructure Security Agency (CISA), NSA, National Institute of Standards and Technology (NIST). Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools. 2023. https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography</li><li>[4] Internet Engineering Task Force (IETF). Internet-Draft Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3. 2026. https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/</li><li>[5] IETF. RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. https://datatracker.ietf.org/doc/rfc10024/</li><li>[6] Australian Signals Directorate’s Australian Cyber Security Centre (ASD’s ACSC), CISA, NSA. Post-quantum questions to ask your vendors: Evaluating third-party readiness for post-quantum cryptography. 2026. https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors</li></ul>
+<h3>附錄：CNSA 2.0 與 CNSA 1.0 演算法</h3>
+<p>下列表格彙整各演算法、功能、相關標準與規格，以及參數。</p>
+<p>表 I：出自 CNSS Policy 15（2025 年 3 月）的 CNSA 2.0 演算法</p>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">演算法</th><th scope="col">功能</th><th scope="col">規格</th><th scope="col">參數</th></tr></thead><tbody><tr><td data-label="演算法">（一般用途演算法）</td><td data-label="功能"></td><td data-label="規格"></td><td data-label="參數"></td></tr><tr><td data-label="演算法">Advanced Encryption Standard（AES）</td><td data-label="功能">用於資訊保護的對稱式區塊加密法</td><td data-label="規格">FIPS PUB 197</td><td data-label="參數">所有機密等級皆使用 256 位元金鑰。</td></tr><tr><td data-label="演算法">ML-KEM（原名 CRYSTALS-Kyber）</td><td data-label="功能">用於金鑰建立的非對稱式演算法</td><td data-label="規格">FIPS PUB 203</td><td data-label="參數">所有機密等級皆使用 ML-KEM-1024。</td></tr><tr><td data-label="演算法">ML-DSA（原名 CRYSTALS-Dilithium）</td><td data-label="功能">用於任何使用情境之數位簽章的非對稱式演算法，包括簽署韌體與軟體</td><td data-label="規格">FIPS PUB 204</td><td data-label="參數">所有機密等級皆使用 ML-DSA-87。</td></tr><tr><td data-label="演算法">Secure Hash Algorithm（SHA）</td><td data-label="功能">計算資訊精簡表示的演算法</td><td data-label="規格">FIPS PUB 180-4</td><td data-label="參數">所有機密等級皆使用 SHA-384 或 SHA-512。</td></tr><tr><td data-label="演算法">（特定應用中允許的演算法）</td><td data-label="功能"></td><td data-label="規格"></td><td data-label="參數"></td></tr><tr><td data-label="演算法">Leighton-Micali Signature（LMS）與 Xtended Merkle Signature Scheme（XMSS）</td><td data-label="功能">用於數位簽署韌體與軟體的非對稱式演算法</td><td data-label="規格">NIST SP 800-208</td><td data-label="參數">所有參數皆核准用於所有機密等級。建議使用 LMS SHA-256/192。</td></tr><tr><td data-label="演算法">Secure Hash Algorithm 3（SHA-3）</td><td data-label="功能">作為硬體完整性的一部分，用於計算資訊精簡表示的演算法</td><td data-label="規格">FIPS PUB 202</td><td data-label="參數">SHA3-384 或 SHA3-512 僅允許用於內部硬體功能（例如開機完整性檢查）。</td></tr></tbody></table></div>
+<p>表 II：出自 CNSS Policy 15（2016 年 10 月）的 CNSA 1.0 演算法</p>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">演算法</th><th scope="col">功能</th><th scope="col">規格</th><th scope="col">參數</th></tr></thead><tbody><tr><td data-label="演算法">Advanced Encryption Standard（AES）</td><td data-label="功能">用於資訊保護的對稱式區塊加密法</td><td data-label="規格">FIPS PUB 197</td><td data-label="參數">所有機密等級皆使用 256 位元金鑰。</td></tr><tr><td data-label="演算法">Elliptic Curve Diffie-Hellman（ECDH）Key Exchange</td><td data-label="功能">用於金鑰建立的非對稱式演算法</td><td data-label="規格">NIST SP 800-56A</td><td data-label="參數">所有機密等級皆使用 Curve P-384。</td></tr><tr><td data-label="演算法">Elliptic Curve Digital Signature Algorithm（ECDSA）</td><td data-label="功能">用於數位簽章的非對稱式演算法</td><td data-label="規格">FIPS PUB 186-4</td><td data-label="參數">所有機密等級皆使用 Curve P-384。</td></tr><tr><td data-label="演算法">Secure Hash Algorithm（SHA）</td><td data-label="功能">計算資訊精簡表示的演算法</td><td data-label="規格">FIPS PUB 180-4</td><td data-label="參數">所有機密等級皆使用 SHA-384。</td></tr><tr><td data-label="演算法">Diffie-Hellman（DH）Key Exchange</td><td data-label="功能">用於金鑰建立的非對稱式演算法</td><td data-label="規格">IETF RFC 3526</td><td data-label="參數">所有機密等級皆使用至少 3072 位元的模數</td></tr><tr><td class="k" data-label="演算法">RSA</td><td data-label="功能">用於金鑰建立的非對稱式演算法</td><td data-label="規格">FIPS SP 800-56B</td><td data-label="參數">所有機密等級皆使用至少 3072 位元的模數</td></tr><tr><td class="k" data-label="演算法">RSA</td><td data-label="功能">用於數位簽章的非對稱式演算法</td><td data-label="規格">FIPS PUB 186-4</td><td data-label="參數">所有機密等級皆使用至少 3072 位元的模數。</td></tr></tbody></table></div>
+<p>註：表 II 中 RSA 金鑰建立一列的規格欄，原文寫作「FIPS SP 800-56B」，照錄；該文件實為 NIST SP 800-56B（原文 PDF 的連結指向 NIST SP 800-56B Rev. 2）。</p>
+<h3>背書免責聲明</h3>
+<p>本文件所含資訊與意見係「依現狀」提供，不附任何擔保或保證。本文以商品名稱、商標、製造商或其他方式提及任何特定商業產品、流程或服務，並不構成或暗示美國政府的背書、推薦或偏好，本指引亦不得用於廣告或產品背書目的。</p>
+<h3>目的</h3>
+<p>本文件為推進 NSA 的網路安全與超級智慧（SI）任務而製作，包括其識別並傳布針對國家安全系統、戰爭部（Department of War）與國防工業基礎資訊系統之威脅的職責，以及制定與發布網路安全規格與緩解措施的職責。本資訊可廣泛分享，以觸及所有適當的利害關係人。</p>
+<h3>聯絡方式</h3>
+<ul><li>網路安全報告意見回饋：CybersecurityReports@nsa.gov</li><li>國防工業基礎洽詢與網路安全服務：DIB_Defense@cyber.nsa.gov</li><li>媒體洽詢／新聞室：443-634-0721，MediaRelations@nsa.gov</li></ul>
+</article></main>
+<footer>
+<p>本頁為非官方繁體中文翻譯，由 AI 模型翻譯與審校，未經人工校稿。若有出入，以原文為準。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>
