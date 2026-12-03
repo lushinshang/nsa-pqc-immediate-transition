@@ -6,7 +6,7 @@
 本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿。
 - 主控與整合、SVG 腳本、建置：Claude Sonnet 5.5
 - 證據帳本、撰稿、事實審稿、審稿合併、總編潤稿與終審、譯文核對：Claude Opus 5.5
-- 編輯審稿：Claude Sonnet 5.5；異質模型唯讀審查：codex gpt-6.2-sol
+- 編輯審稿與第二輪總編輯潤稿：Claude Sonnet 5.5；異質模型唯讀審查：codex gpt-6.2-sol
 - 譯文初稿與圖內文字讀回：agy（Gemini 4 Hydrogen）
 - 概念圖：codex exec 生圖（圖內無文字）；向量圖（含 3 張動畫）：Claude 撰寫腳本
 
@@ -29,3 +29,4 @@
 
 ## 發布
 https://lushinshang.github.io/nsa-pqc-immediate-transition/（2026-12-03）
+- 初版 commit：0836a6e；2026-12-03 第二輪總編潤稿更新
